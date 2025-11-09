@@ -1,0 +1,114 @@
+global class AppointmentBookingAdapter implements healthcloudext.AppointmentBookingInterop {
+
+   /*
+      @Method Name: findSlots
+      @Param: request Type: healthcloudext.FindSlotsRequest
+      @Desc: FindSlot implementation
+   */
+   global Map<String,List<Slot>> findSlots(FindSlotsRequest request) {
+    Map<String, List<healthcloudext.Slot>> slotMap = new Map<String, List<healthcloudext.Slot>>();
+
+    System.debug('*** Entering findSlots with request: ' + JSON.serializePretty(request));
+
+    // --- 5 slots on Nov 5 ---
+    healthcloudext.Slot slot1 = new healthcloudext.Slot();
+    slot1.sourceSlotId = 'Nov5_1';
+    slot1.slotStart = '2025-11-05T08:00:00Z';
+    slot1.slotEnd = '2025-11-05T08:30:00Z';
+    slot1.slotStatus = 'Available';
+    slot1.sourceSystem = 'epic';
+
+    healthcloudext.Slot slot2 = new healthcloudext.Slot();
+    slot2.sourceSlotId = 'Nov5_2';
+    slot2.slotStart = '2025-11-05T09:00:00Z';
+    slot2.slotEnd = '2025-11-05T09:30:00Z';
+    slot2.slotStatus = 'Available';
+    slot2.sourceSystem = 'epic';
+
+    healthcloudext.Slot slot3 = new healthcloudext.Slot();
+    slot3.sourceSlotId = 'Nov5_3';
+    slot3.slotStart = '2025-11-05T10:00:00Z';
+    slot3.slotEnd = '2025-11-05T10:30:00Z';
+    slot3.slotStatus = 'Available';
+    slot3.sourceSystem = 'epic';
+
+    healthcloudext.Slot slot4 = new healthcloudext.Slot();
+    slot4.sourceSlotId = 'Nov5_4';
+    slot4.slotStart = '2025-11-05T11:00:00Z';
+    slot4.slotEnd = '2025-11-05T11:30:00Z';
+    slot4.slotStatus = 'Available';
+    slot4.sourceSystem = 'epic';
+
+    healthcloudext.Slot slot5 = new healthcloudext.Slot();
+    slot5.sourceSlotId = 'Nov5_5';
+    slot5.slotStart = '2025-11-05T14:00:00Z';
+    slot5.slotEnd = '2025-11-05T14:30:00Z';
+    slot5.slotStatus = 'Available';
+    slot5.sourceSystem = 'epic';
+
+    // --- 2 slots on Nov 6 ---
+    healthcloudext.Slot slot6 = new healthcloudext.Slot();
+    slot6.sourceSlotId = 'Nov6_1';
+    slot6.slotStart = '2025-11-06T10:00:00Z';
+    slot6.slotEnd = '2025-11-06T10:30:00Z';
+    slot6.slotStatus = 'Available';
+    slot6.sourceSystem = 'epic';
+
+    healthcloudext.Slot slot7 = new healthcloudext.Slot();
+    slot7.sourceSlotId = 'Nov6_2';
+    slot7.slotStart = '2025-11-06T14:00:00Z';
+    slot7.slotEnd = '2025-11-06T14:30:00Z';
+    slot7.slotStatus = 'Available';
+    slot7.sourceSystem = 'epic';
+
+    // Add all slots to the list
+    List<healthcloudext.Slot> slotList = new List<healthcloudext.Slot>{
+        slot1, slot2, slot3, slot4, slot5, slot6, slot7
+    };
+
+    // Map the generated slots to the Care Provider (HealthcarePractitionerFacility) 
+    // Note: Currently mapping all slots to the first careProviderId. For multiple providers, handle each careProviderId separately.
+
+    String careProviderId = (request.careProviders != null && !request.careProviders.isEmpty())
+                            ? request.careProviders[0].careProviderId
+                            : 'UnknownProvider';
+
+    slotMap.put(careProviderId, slotList);
+
+    System.debug('***slotMap: ' + slotMap);
+    return slotMap;
+ }
+
+   /*
+      @Method Name: bookAppointment
+      @Param: request Type: healthcloudext.BookAppointmentRequest
+      @Desc: Book Appointment implementation
+   */
+   global healthcloudext.BookAppointmentResponse bookAppointment(healthcloudext.BookAppointmentRequest request){
+      System.debug('bookAppointment');
+      healthcloudext.BookAppointmentResponse response = new healthcloudext.BookAppointmentResponse();
+      return response;
+   }
+
+   /*
+   @Method Name: getSlotStatus
+   @Param: request Type: healthcloudext.GetSlotStatusRequest
+   @Desc: getSlotStatus implementation
+   */
+   global healthcloudext.Slot getSlotStatus(healthcloudext.GetSlotStatusRequest request){
+      System.debug('getSlotStatus');
+      return null;
+   }
+
+   /*
+   @Method Name: cancelAppointment
+   @Param: request Type: healthcloudext.CancelAppointmentRequest
+   @Desc: Cancel Appointment implementation
+   */
+   global healthcloudext.CancelAppointmentResponse cancelAppointment(healthcloudext.CancelAppointmentRequest request){
+      System.debug('cancelAppointment');
+      healthcloudext.CancelAppointmentResponse response = new healthcloudext.CancelAppointmentResponse();
+
+      return response;
+   }
+}
